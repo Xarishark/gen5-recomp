@@ -193,6 +193,8 @@ is kept elsewhere with `GEN5_STATE_DIR`.
 - Windows 10 or later, 64-bit. `gen5.exe` and the game library need only
   system DLLs.
 - A graphics card with Direct3D 12 or Vulkan drivers.
-- A MinGW-w64 gcc to build with, on `PATH` or given with `--cc`. A portable
-  one such as [WinLibs](https://winlibs.com/) (UCRT) works without
-  installing it.
+- A MinGW-w64 gcc to build with, on `PATH` or given with `--cc`. Releases
+  bring one in `gcc/`: `--cc=<gen5's folder>/gcc/ucrt64/bin/gcc.exe`.
+  `scripts/bundle-gcc.ps1` makes that folder, and its `README.txt` says what
+  is in it, under which licenses, and where its source is. A portable one
+  such as [WinLibs](https://winlibs.com/) (UCRT) works too.
