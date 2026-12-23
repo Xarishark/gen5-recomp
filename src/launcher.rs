@@ -340,6 +340,48 @@ mod tests {
         fs::remove_dir_all(&root).unwrap();
     }
 
+    /// `recomplauncher.json` names games, ROMs and settings gen5 knows.
+    #[test]
+    fn the_recomplauncher_file_matches_gen5() {
+        use crate::runtime::settings::Settings;
+        use serde_json::Value;
+        let file: Value = serde_json::from_str(include_str!("../recomplauncher.json")).unwrap();
+        let list = |value: &Value| value.as_array().unwrap().clone();
+        for game in list(&file["games"]) {
+            let title = Gen5Title::from_id(game["id"].as_str().unwrap()).unwrap();
+            assert_eq!(game["name"], title.display_name());
+            assert_eq!(game["inputs"], serde_json::json!([title.id()]));
+            let input = list(&file["inputs"])
+                .into_iter()
+                .find(|input| input["id"] == title.id())
+                .unwrap();
+            for code in list(&input["check"]["ids"]) {
+                let code: [u8; 4] = code.as_str().unwrap().as_bytes().try_into().unwrap();
+                assert_eq!(crate::importer::title::identify(&code), Some(title));
+                assert_eq!(install::support(&code), Support::Supported);
+            }
+        }
+        for setting in list(&file["settings"]) {
+            let choices = setting["choices"].as_array().cloned().unwrap_or_default();
+            for set in choices.iter().map(|choice| &choice["set"]) {
+                // `a/b` is key b of object a, written as JSON text.
+                let mut written = serde_json::json!({});
+                for (key, value) in set.as_object().unwrap() {
+                    let value: Value = serde_json::from_str(value.as_str().unwrap()).unwrap();
+                    match key.split_once('/') {
+                        Some((outer, inner)) => written[outer][inner] = value,
+                        None => written[key] = value,
+                    }
+                }
+                let read: Settings = serde_json::from_value(written.clone()).unwrap();
+                let read = serde_json::to_value(read).unwrap();
+                for (key, value) in written.as_object().unwrap() {
+                    assert_eq!(&read[key], value, "{key}");
+                }
+            }
+        }
+    }
+
     #[test]
     fn progress_only_goes_forward() {
         let step = |step| Event::Step {
