@@ -1,5 +1,7 @@
 # Gen5 recomp
 
+<a href="https://recomplauncher.com/game/gen5-recomp"><picture><source media="(prefers-color-scheme: dark)" srcset="https://recomplauncher.com/assets/press/launcher/badge-light.svg"><img alt="Get it on RecompLauncher" src="https://recomplauncher.com/assets/press/launcher/badge-dark.svg" height="48"></picture></a>
+
 A PC port of Pokémon Generation V by static recompilation: the games' ARM9 code
 is translated to C and runs on a Rust Nintendo DS runtime. Black 2 / White 2 are
 the first game family.
