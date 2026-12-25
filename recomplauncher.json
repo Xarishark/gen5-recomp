@@ -47,7 +47,8 @@
       "console": "ds",
       "args": ["--game=white2", "--data-dir={data}/games", "--state-dir={data}/saves/white2"],
       "inputs": ["white2"],
-      "saves": ["{data}/saves/white2"]
+      "saves": ["{data}/saves/white2"],
+      "opens": "game"
     },
     {
       "id": "black2",
@@ -55,7 +56,8 @@
       "console": "ds",
       "args": ["--game=black2", "--data-dir={data}/games", "--state-dir={data}/saves/black2"],
       "inputs": ["black2"],
-      "saves": ["{data}/saves/black2"]
+      "saves": ["{data}/saves/black2"],
+      "opens": "game"
     }
   ],
   "folders": {
